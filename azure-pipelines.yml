@@ -7,15 +7,15 @@ steps:
       version: '1.21'
     displayName: 'Install Go'
 
-  - task: Go@0
+  - task: 02fbf4fe-fd19-4daa-b119-3605193c465d@0
     inputs:
       command: 'get'
       arguments: '-d ./...'
       workingDirectory: '$(Build.SourcesDirectory)'
     displayName: 'Go@0: get (vulnerable step - prints unfiltered retraction text)'
     # --- MITIGATION TEST: uncomment the two lines below, re-run, and compare ---
-    target:
-      settableVariables: none
+    # target:
+    #   settableVariables: none
 
   - script: |
       echo "NODE_OPTIONS is: $NODE_OPTIONS"
