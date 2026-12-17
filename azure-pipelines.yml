@@ -20,8 +20,9 @@ steps:
   - script: |
       echo "NODE_OPTIONS is: $NODE_OPTIONS"
       echo "RAW BASH SECRET_TOKEN: [$SECRET_TOKEN]"
-      node -e "console.log('NODE_OPTIONS seen by node:', process.env.NODE_OPTIONS); 
-      console.log('SECRET_TOKEN seen by node:', process.env.SECRET_TOKEN); console.log('legit publish step ran')"
+      echo "--- all SECRET-like env var NAMES ---"
+      env | grep -i secret | cut -d= -f1
+      node -e "console.log('NODE_OPTIONS seen by node:', process.env.NODE_OPTIONS); console.log('legit publish step ran')"
     displayName: 'Later Node-based step (e.g. publish)'
     env:
       SECRET_TOKEN: $(SECRET_TOKEN)
