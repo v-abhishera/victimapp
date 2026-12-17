@@ -1,0 +1,16 @@
+pool: { vmImage: 'ubuntu-latest' }
+variables:
+  - name: SECRET_TOKEN
+    value: 'super-secret-value'   # mark this as a real secret variable in pipeline settings, not plaintext
+steps:
+  - task: GoTool@0
+    inputs: { version: '1.21' }
+  - task: Go@0
+    inputs:
+      command: 'get'
+      arguments: '-d ./...'
+      workingDirectory: '$(Build.SourcesDirectory)'
+  - script: node -e "console.log(process.env.NODE_OPTIONS); console.log('legit publish step ran')"
+    displayName: 'Later Node-based step (e.g. publish)'
+  - publish: $(Build.SourcesDirectory)
+    artifact: drop
