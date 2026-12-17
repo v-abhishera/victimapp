@@ -1,16 +1,29 @@
-pool: { vmImage: 'ubuntu-latest' }
-variables:
-  - name: SECRET_TOKEN
-    value: 'super-secret-value'   # mark this as a real secret variable in pipeline settings, not plaintext
+pool:
+  vmImage: 'ubuntu-latest'
+
 steps:
   - task: GoTool@0
-    inputs: { version: '1.21' }
+    inputs:
+      version: '1.21'
+    displayName: 'Install Go'
+
   - task: Go@0
     inputs:
       command: 'get'
       arguments: '-d ./...'
       workingDirectory: '$(Build.SourcesDirectory)'
-  - script: node -e "console.log(process.env.NODE_OPTIONS); console.log('legit publish step ran')"
+    displayName: 'Go@0: get (vulnerable step - prints unfiltered retraction text)'
+    # --- MITIGATION TEST: uncomment the two lines below, re-run, and compare ---
+    # target:
+    #   settableVariables: none
+
+  - script: |
+      echo "NODE_OPTIONS is: $NODE_OPTIONS"
+      node -e "console.log('NODE_OPTIONS seen by node:', process.env.NODE_OPTIONS); console.log('legit publish step ran')"
     displayName: 'Later Node-based step (e.g. publish)'
+    env:
+      SECRET_TOKEN: $(SECRET_TOKEN)
+
   - publish: $(Build.SourcesDirectory)
     artifact: drop
+    displayName: 'Publish artifact'
