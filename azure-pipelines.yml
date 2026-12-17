@@ -14,8 +14,8 @@ steps:
       workingDirectory: '$(Build.SourcesDirectory)'
     displayName: 'Go@0: get (vulnerable step - prints unfiltered retraction text)'
     # --- MITIGATION TEST: uncomment the two lines below, re-run, and compare ---
-    # target:
-    #   settableVariables: none
+    target:
+      settableVariables: none
 
   - script: |
       echo "NODE_OPTIONS is: $NODE_OPTIONS"
